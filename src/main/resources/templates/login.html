@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container" style="max-width:400px;">
+    <h2>Prijava</h2>
+
+    <form th:action="@{/login}" method="post">
+        <label>Korisničko ime</label>
+        <input type="text" name="username">
+
+        <label>Lozinka</label>
+        <input type="password" name="password">
+
+        <br><br>
+        <button type="submit">Login</button>
+    </form>
+    <a th:href="@{/register}">Nemaš nalog? Registruj se</a>
+
+
+    <div th:if="${param.error}" style="color:#ef4444; margin-top:10px;">
+        Pogrešno korisničko ime ili lozinka
+    </div>
+
+    <div th:if="${param.logout}" style="color:#22c55e; margin-top:10px;">
+        Uspešno ste se odjavili
+    </div>
+</div>
+
+</body>
+</html>

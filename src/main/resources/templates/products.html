@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Proizvodi</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Lista proizvoda</h2>
+
+    <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+        <a th:href="@{/products/new}">Dodaj novi proizvod</a>
+    </div>
+
+    <a th:href="@{/}"><button>Nazad na početnu</button></a>
+
+    <table>
+        <tr>
+            <th>Slika</th>
+            <th>Naziv</th>
+            <th>Opis</th>
+            <th>Cena</th>
+            <th>Količina</th>
+            <th>Stanje</th>
+            <th>Fabrika</th>
+            <th>Akcije</th>
+        </tr>
+
+        <tr th:each="product : ${products}">
+            <td>
+                <img th:if="${product.imageUrl != null}" th:src="${product.imageUrl}" width="70">
+            </td>
+
+            <td th:text="${product.name}"></td>
+            <td th:text="${product.description}"></td>
+
+            <td>
+                <span th:if="${product.discountPercent != null and product.discountPercent > 0}">
+                    <span style="text-decoration: line-through; color: gray;"
+                          th:text="${product.price}"></span>
+                    <br>
+                    <span style="color: red; font-weight: bold;"
+                          th:text="${product.discountPrice}"></span>
+                    <br>
+                    <span style="color: green;"
+                          th:text="'-' + ${product.discountPercent} + '%'"></span>
+                </span>
+
+                <span th:if="${product.discountPercent == null or product.discountPercent == 0}"
+                      th:text="${product.price}">
+                </span>
+            </td>
+
+            <td th:text="${product.quantity}"></td>
+            <td th:text="${product.stock}"></td>
+            <td th:text="${product.factory != null ? product.factory.name : '—'}"></td>
+
+            <td>
+                <a th:href="@{/orders/buy/{id}(id=${product.id})}">Kupi</a>
+            </td>
+
+            <td th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+                <a th:href="@{/products/edit/{id}(id=${product.id})}">Edit</a>
+                <a th:href="@{/products/delete/{id}(id=${product.id})}">Delete</a>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

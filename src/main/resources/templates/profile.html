@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Moj profil</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+  <h2>Moj profil</h2>
+
+  <form th:action="@{/profile/update}" method="post">
+
+    <label>Korisničko ime</label>
+    <input type="text" th:value="${user.username}" disabled>
+
+    <label>Email</label>
+    <input type="email" name="email" th:value="${user.email}">
+
+    <label>Ime</label>
+    <input type="text" name="firstName" th:value="${user.firstName}">
+
+    <label>Prezime</label>
+    <input type="text" name="lastName" th:value="${user.lastName}">
+
+    <label>Datum rođenja</label>
+    <input type="date" name="birthDate"
+           th:value="${user.birthDate != null} ? ${user.birthDate} : ''">
+
+    <br><br>
+    <button type="submit">Sačuvaj izmene</button>
+    <br><br>
+    <a th:href="@{/profile/change-password}">Promeni lozinku</a>
+
+  </form>
+
+  <div th:if="${param.success}" style="color:lightgreen; margin-top:10px;">
+    Podaci uspešno sačuvani
+  </div>
+
+
+  <br>
+  <a th:href="@{/}">Nazad na početnu</a>
+</div>
+
+</body>
+</html>

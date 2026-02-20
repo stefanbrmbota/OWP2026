@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Proizvod na zahtev</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Pošalji zahtev za novi proizvod</h2>
+
+    <form th:action="@{/requests/save}" th:object="${request}" method="post">
+        <label>Naziv proizvoda</label>
+        <input type="text" th:field="*{productName}" required>
+
+        <label>Opis (opciono)</label>
+        <textarea th:field="*{description}"></textarea>
+
+        <br><br>
+        <button type="submit">Pošalji zahtev</button>
+    </form>
+
+    <br>
+    <a th:href="@{/}">Nazad na početnu</a>
+</div>
+
+</body>
+</html>

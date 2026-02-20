@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Zahtevi za proizvode</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Zahtevi kupaca za nove proizvode</h2>
+
+    <table>
+        <tr>
+            <th>Korisnik</th>
+            <th>Naziv proizvoda</th>
+            <th>Opis</th>
+            <th>Datum zahteva</th>
+        </tr>
+
+        <tr th:each="req : ${requests}">
+            <td th:text="${req.user.username}"></td>
+            <td th:text="${req.productName}"></td>
+            <td th:text="${req.description != null ? req.description : '—'}"></td>
+            <td th:text="${#temporals.format(req.requestDate, 'dd.MM.yyyy HH:mm')}"></td>
+        </tr>
+    </table>
+
+    <br>
+    <a th:href="@{/}">Nazad na početnu</a>
+</div>
+
+</body>
+</html>

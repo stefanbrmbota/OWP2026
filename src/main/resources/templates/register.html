@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registracija</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="auth-container">
+    <h2>Registracija</h2>
+
+    <form th:action="@{/register}" th:object="${user}" method="post">
+
+        <input type="text" th:field="*{username}" placeholder="Korisničko ime">
+        <div class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+
+        <input type="email" th:field="*{email}" placeholder="Email">
+        <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+        <input type="text" th:field="*{firstName}" placeholder="Ime">
+        <div class="error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+
+        <input type="text" th:field="*{lastName}" placeholder="Prezime">
+        <div class="error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+
+        <input type="date" th:field="*{birthDate}">
+        <div class="error" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}"></div>
+
+        <input type="password" th:field="*{password}" placeholder="Lozinka">
+        <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+
+        <input type="password" name="confirmPassword" placeholder="Potvrdi lozinku">
+
+        <button type="submit">Registruj se</button>
+    </form>
+
+    <!-- Greške koje nisu vezane za jedno polje (npr. lozinke se ne poklapaju) -->
+    <div class="error" th:if="${error}" th:text="${error}"></div>
+
+    <a th:href="@{/login}">Već imaš nalog? Prijavi se</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Početna</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Dobrodošli u prodavnicu čokolade 🍫</h1>
+
+    <div th:if="${#authorization.expression('isAuthenticated()')}">
+        <a th:href="@{/profile}"><button>Moj profil</button></a>
+        <a th:href="@{/orders/my}"><button>Moje porudžbine</button></a>
+        <a th:href="@{/requests/new}"><button>Proizvod na zahtev</button></a>
+
+        <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+            <a th:href="@{/admin/orders}"><button>Pregled narudžbina</button></a>
+            <a th:href="@{/admin/requests}"><button>Zahtevi kupaca</button></a>
+        </div>
+
+        <a th:href="@{/logout}"><button>Logout</button></a>
+    </div>
+
+    <div th:if="${!#authorization.expression('isAuthenticated()')}">
+        <a th:href="@{/login}"><button>Login</button></a>
+        <a th:href="@{/register}"><button>Registracija</button></a>
+    </div>
+
+    <br><br>
+    <a th:href="@{/products}"><button>Pogledaj proizvode</button></a>
+</div>
+
+</body>
+</html>
